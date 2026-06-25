@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del Problema a la Oportunidad · Design Thinking · S13 · IDC</title>
+<style>
+/* ═══════════════════════════════════════════
+   EXPRESIONISMO APLICADO A WEB — S13 IDC
+   Paleta: magenta, amarillo violento, cian,
+   verde ácido sobre negro denso.
+   sin sacrificar la legibilidad del contenido educativo
+   ═══════════════════════════════════════════ */
+
+:root{
+  /* Paleta expresionista */
+  --exp-negro:#08080e;
+  --exp-card:#0e0e18;
+  --exp-magenta:#e6005c;
+  --exp-amarillo:#ffe600;
+  --exp-verde:#00e65a;
+  --exp-cian:#00b8ff;
+  --exp-naranja:#ff4800;
+  --exp-ink:#f0f0f5;
+  --exp-muted:#8a8a9e;
+  --exp-line:#1e1e2e;
+  --exp-line-hover:#2a2a3e;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-brutal:cubic-bezier(.7,0,.3,1);
+}
+*{box-sizing:border-box}
+
+/* Fondo con manchas de color — lienzo emocional */
+body{
+  margin:0;
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(230,0,92,.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, rgba(0,184,255,.12) 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,230,0,.06) 0%, transparent 50%),
+    var(--exp-negro);
+  background-attachment:fixed;
+  color:var(--exp-ink);
+  line-height:1.65;
+}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+/* Tipografía — títulos claros y legibles */
+h1,h2,h3{
+  line-height:1.25;
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  font-weight:600;
+  letter-spacing:0.3px;
+}
+h2{font-size:2.1rem;margin:0 0 8px;color:var(--exp-ink);text-shadow:0 0 20px rgba(0,184,255,.3)}
+
+img.logo{height:42px;width:auto;filter:drop-shadow(0 0 6px rgba(230,0,92,.5))}
+
+/* TOPBAR — oblicuo, con sombra magenta */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(135deg,var(--exp-negro) 0%,#0f0f1a 60%,rgba(230,0,92,.15) 100%);
+  border-bottom:3px solid var(--exp-magenta);
+  box-shadow:0 4px 24px rgba(230,0,92,.25),0 1px 0 rgba(0,184,255,.3);
+  clip-path:polygon(0 0,100% 0,100% 95%,98% 100%,0 100%);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:12px}
+.topbar .meta{font-size:.78rem;color:var(--exp-muted);text-align:right}
+
+.hp{display:flex;gap:14px;align-items:center;font-size:.82rem;font-weight:700;color:var(--exp-cian)}
+.hp .pill{
+  background:rgba(0,184,255,.1);
+  border:1.5px solid var(--exp-cian);
+  border-radius:3px;
+  padding:4px 12px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+}
+
+/* PROGRESS RAIL — diamantes más angulosos */
+.rail{display:flex;justify-content:center;gap:10px;padding:16px 0 6px;flex-wrap:wrap}
+.rail .dia{
+  width:14px;height:14px;
+  transform:rotate(45deg) skew(5deg,5deg);
+  background:var(--exp-line);
+  border:2px solid var(--exp-line);
+  transition:all .2s var(--ease-brutal);
+}
+.rail .dia.active{
+  background:var(--exp-amarillo);
+  border-color:var(--exp-amarillo);
+  box-shadow:0 0 10px rgba(255,230,0,.6);
+}
+.rail .dia.done{
+  background:var(--exp-magenta);
+  border-color:var(--exp-magenta);
+  box-shadow:0 0 8px rgba(230,0,92,.5);
+}
+
+/* STATIONS — fadeIn asimétrico */
+.station{display:none;animation:fadeInBrutal .5s var(--ease);padding:28px 0 70px}
+.station.active{display:block}
+@keyframes fadeInBrutal{
+  from{opacity:0;transform:translateY(20px) skewX(-1deg)}
+  to{opacity:1;transform:none}
+}
+
+.eyebrow{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--exp-magenta),#ff0044);
+  color:#fff;
+  font-size:.65rem;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  font-weight:800;
+  padding:5px 14px;
+  clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);
+  margin-bottom:14px;
+  box-shadow:0 2px 10px rgba(230,0,92,.4);
+}
+
+.lead{color:var(--exp-muted);margin:0 0 24px;font-size:1.02rem;line-height:1.6}
+
+/* CARDS — fondo oscuro, borde angular, sombra dura */
+.card{
+  background:var(--exp-card);
+  border:1px solid var(--exp-line);
+  border-radius:2px;
+  padding:22px;
+  margin-bottom:16px;
+  box-shadow:6px 6px 0 rgba(230,0,92,.15),-2px -2px 0 rgba(0,184,255,.08);
+  transition:all .15s var(--ease-brutal);
+  position:relative;
+}
+.card:hover{
+  border-color:var(--exp-line-hover);
+  box-shadow:8px 8px 0 rgba(230,0,92,.25),-2px -2px 0 rgba(0,184,255,.12);
+  transform:translateY(-1px);
+}
+.card::before{
+  content:'';
+  position:absolute;top:-1px;right:20px;width:40px;height:3px;
+  background:var(--exp-amarillo);
+}
+
+/* BOTONES — colores intensos, formas angulosas */
+.btn{
+  background:var(--exp-cian);
+  color:#08080e;
+  border:none;
+  border-radius:2px;
+  padding:13px 24px;
+  font-size:1rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .1s var(--ease-brutal);
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  font-weight:700;
+  letter-spacing:.3px;
+  clip-path:polygon(0 0,100% 0,97% 85%,92% 100%,0 100%);
+  box-shadow:4px 4px 0 rgba(0,184,255,.3);
+}
+.btn:hover{
+  background:#33c8ff;
+  box-shadow:6px 6px 0 rgba(0,184,255,.5),0 0 20px rgba(0,184,255,.3);
+  transform:translate(-1px,-1px);
+}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,184,255,.4)}
+.btn:disabled{
+  background:#22223a;
+  color:#555;
+  cursor:not-allowed;
+  box-shadow:none;
+  transform:none;
+}
+.btn.amber{
+  background:var(--exp-amarillo);
+  color:#1a1a00;
+  box-shadow:4px 4px 0 rgba(255,230,0,.3);
+}
+.btn.amber:hover{
+  background:#fff533;
+  box-shadow:6px 6px 0 rgba(255,230,0,.5),0 0 20px rgba(255,230,0,.3);
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--exp-cian);
+  border:2px solid var(--exp-cian);
+  box-shadow:3px 3px 0 rgba(0,184,255,.2);
+  clip-path:none;
+}
+.btn.ghost:hover{
+  background:rgba(0,184,255,.1);
+  box-shadow:4px 4px 0 rgba(0,184,255,.35);
+}
+.nav-row{display:flex;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap}
+
+/* OPTIONS — bordes que reaccionan con violencia */
+.opt{
+  display:block;width:100%;text-align:left;
+  background:var(--exp-card);
+  border:2px solid var(--exp-line);
+  border-radius:2px;
+  padding:14px 18px;margin:8px 0;
+  cursor:pointer;
+  font-size:.96rem;font-family:inherit;
+  color:var(--exp-ink);
+  transition:all .12s var(--ease-brutal);
+  clip-path:polygon(0 0,100% 0,99% 92%,97% 100%,0 100%);
+}
+.opt:hover{
+  border-color:var(--exp-cian);
+  background:rgba(0,184,255,.06);
+  transform:translateX(4px);
+  box-shadow:4px 4px 0 rgba(0,184,255,.15);
+}
+.opt.correct{
+  border-color:var(--exp-verde);
+  background:rgba(0,230,90,.08);
+  box-shadow:4px 4px 0 rgba(0,230,90,.2);
+}
+.opt.incorrect{
+  border-color:var(--exp-magenta);
+  background:rgba(230,0,92,.08);
+  box-shadow:4px 4px 0 rgba(230,0,92,.2);
+}
+.opt.disabled{pointer-events:none;opacity:.5}
+
+/* FEEDBACK — bordes intensos */
+.fb{
+  margin-top:14px;border-radius:2px;padding:16px 18px;display:none;
+  border-left:5px solid var(--exp-cian);
+  background:rgba(0,184,255,.08);
+}
+.fb.show{display:block;animation:fbInBrutal .3s var(--ease)}
+@keyframes fbInBrutal{from{opacity:0;transform:translateY(-8px) skewX(-1deg)}to{opacity:1;transform:none}}
+
+.fb.good{border-left-color:var(--exp-verde);background:rgba(0,230,90,.1)}
+.fb h4{margin:0 0 8px;font-size:.95rem;color:var(--exp-ink)}
+.fb .row{font-size:.88rem;margin:5px 0;color:var(--exp-muted)}
+.fb .row b{color:var(--exp-cian);text-transform:uppercase;font-size:.72rem;letter-spacing:.5px}
+.fb .retry{margin-top:12px}
+
+/* CLASSIFIER */
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tok{
+  background:rgba(0,184,255,.08);
+  border:2px solid var(--exp-cian);
+  border-radius:2px;
+  padding:8px 16px;font-size:.85rem;
+  cursor:pointer;transition:all .12s var(--ease-brutal);
+  color:var(--exp-ink);
+  clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+}
+.tok:hover{
+  background:var(--exp-cian);
+  color:#08080e;
+  box-shadow:0 0 15px rgba(0,184,255,.4);
+  transform:scale(1.04);
+}
+.tok.sel{
+  background:var(--exp-amarillo);
+  border-color:var(--exp-amarillo);
+  color:#1a1a00;
+  box-shadow:0 0 15px rgba(255,230,0,.4);
+}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+@media(max-width:620px){.bins{grid-template-columns:1fr}}
+.bin{
+  background:rgba(255,255,255,.03);
+  border:2px dashed var(--exp-line);
+  border-radius:2px;
+  padding:14px;min-height:120px;
+  transition:all .2s;
+  clip-path:polygon(0 0,100% 0,98% 96%,96% 100%,0 100%);
+}
+.bin h4{margin:0 0 4px;font-size:.9rem;color:var(--exp-cian);text-transform:uppercase;letter-spacing:.5px}
+.bin .desc{font-size:.74rem;color:var(--exp-muted);margin-bottom:10px}
+.bin.over{
+  border-color:var(--exp-amarillo);
+  background:rgba(255,230,0,.06);
+  box-shadow:0 0 12px rgba(255,230,0,.15);
+}
+.bin .placed{
+  background:var(--exp-cian);
+  color:#08080e;border-radius:2px;
+  padding:5px 12px;font-size:.8rem;font-weight:600;
+  margin:4px 4px 0 0;display:inline-block;
+  clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+}
+
+/* ANAGRAM */
+.ana-word{margin:16px 0;padding:16px;border:1px solid var(--exp-line);border-radius:2px;background:var(--exp-card);clip-path:polygon(0 0,100% 0,99% 96%,97% 100%,0 100%);box-shadow:4px 4px 0 rgba(230,0,92,.1)}
+.ana-def{font-size:.9rem;color:var(--exp-muted);font-style:italic;margin-bottom:12px}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.slot{
+  width:40px;height:48px;
+  border:2px solid var(--exp-cian);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;font-weight:800;
+  background:rgba(0,184,255,.05);
+  color:var(--exp-ink);
+  cursor:pointer;
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  font-weight:700;
+  clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);
+  box-shadow:inset 0 0 8px rgba(0,184,255,.1);
+}
+.slot.filled{
+  background:var(--exp-cian);
+  color:#08080e;
+  box-shadow:0 0 12px rgba(0,184,255,.4),inset 0 0 8px rgba(0,184,255,.3);
+}
+.letters{display:flex;gap:8px;flex-wrap:wrap}
+.lett{
+  width:40px;height:48px;
+  border:2px solid var(--exp-muted);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;font-weight:800;
+  background:rgba(255,255,255,.05);
+  color:var(--exp-ink);
+  cursor:pointer;transition:transform .1s;
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);
+}
+.lett:hover{transform:scale(1.1) rotate(-2deg);border-color:var(--exp-magenta);box-shadow:0 0 8px rgba(230,0,92,.3)}
+.lett.used{opacity:.2;pointer-events:none}
+
+/* FORM / CONSTRUCTOR */
+label.fld{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px;color:var(--exp-muted);text-transform:uppercase;letter-spacing:.5px}
+input.fld,textarea.fld,select.fld{
+  width:100%;background:#0a0a14;
+  border:2px solid var(--exp-line);border-radius:2px;
+  padding:12px 14px;font-size:.95rem;font-family:inherit;
+  color:var(--exp-ink);
+  clip-path:polygon(0 0,100% 0,99% 94%,97% 100%,0 100%);
+  transition:all .15s;
+}
+input.fld:focus,textarea.fld:focus,select.fld:focus{
+  outline:none;border-color:var(--exp-cian);
+  box-shadow:0 0 0 3px rgba(0,184,255,.15),inset 0 0 10px rgba(0,184,255,.08);
+}
+team-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
+@media(max-width:620px){.team-row{grid-template-columns:1fr}}
+.muted{color:var(--exp-muted);font-size:.82rem}
+
+/* DOSSIER */
+.dossier{
+  border:2px solid var(--exp-cian);
+  border-radius:2px;
+  padding:24px;background:var(--exp-card);
+  clip-path:polygon(0 0,100% 0,98% 96%,94% 100%,0 100%);
+  box-shadow:8px 8px 0 rgba(0,184,255,.15),-3px -3px 0 rgba(230,0,92,.08);
+}
+.dossier h3{color:var(--exp-cian);margin-top:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-weight:600;letter-spacing:.5px}
+.dossier .field{margin-bottom:14px}
+.dossier .field .k{font-weight:700;font-size:.78rem;color:var(--exp-muted);text-transform:uppercase;letter-spacing:.8px}
+
+/* FOOTER con logo IDC blanco */
+footer{
+  border-top:3px solid var(--exp-amarillo);
+  background:#0c0c14;
+  padding:32px 18px;
+  text-align:center;
+  font-size:.78rem;
+  color:var(--exp-muted);
+  position:relative;
+  clip-path:polygon(0 0,100% 0,100% 100%,3% 100%);
+}
+footer::before{
+  content:'';position:absolute;top:0;left:5%;width:90%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--exp-magenta),var(--exp-cian),transparent);
+}
+
+/* TEACHER NOTE */
+.teacher{
+  background:rgba(255,230,0,.05);
+  border:1px solid var(--exp-amarillo);
+  border-radius:2px;
+  padding:20px;margin-top:24px;font-size:.85rem;
+  clip-path:polygon(0 0,100% 0,98% 97%,95% 100%,0 100%);
+  box-shadow:4px 4px 0 rgba(255,230,0,.1);
+}
+.teacher h3{margin-top:0;color:var(--exp-amarillo);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-weight:600;letter-spacing:.5px}
+.teacher table{width:100%;border-collapse:collapse;margin-top:10px}
+.teacher td,.teacher th{border:1px solid var(--exp-line);padding:8px 10px;text-align:left;font-size:.8rem}
+.teacher th{background:rgba(0,184,255,.1);color:var(--exp-cian);text-transform:uppercase;letter-spacing:.5px;font-size:.72rem}
+
+/* ═══════════════ ESTILOS GRAFICOS POR PERIODO ═══════════════ */
+.timeline{position:relative;padding-left:30px;margin:20px 0}
+.timeline::before{
+  content:'';position:absolute;left:8px;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--exp-magenta),var(--exp-amarillo),var(--exp-cian),var(--exp-magenta));
+  clip-path:polygon(0 0,100% 0,70% 100%,30% 100%);
+}
+.era-card{
+  background:var(--exp-card);
+  border:1px solid var(--exp-line);
+  border-radius:2px;
+  padding:20px 22px;margin-bottom:16px;
+  position:relative;
+  transition:all .2s var(--ease);
+  clip-path:polygon(0 0,100% 0,99% 94%,96% 100%,0 100%);
+  box-shadow:4px 4px 0 rgba(0,0,0,.3);
+}
+.era-card:hover{
+  transform:translateX(6px);
+  box-shadow:6px 6px 0 rgba(230,0,92,.15),0 0 20px rgba(230,0,92,.1);
+  border-color:var(--exp-line-hover);
+}
+.era-card::before{
+  content:'';position:absolute;left:-25px;top:24px;
+  width:12px;height:12px;
+  border-radius:50%;
+  background:var(--exp-magenta);
+  border:3px solid var(--exp-negro);
+  box-shadow:0 0 8px rgba(230,0,92,.5);
+  z-index:2;
+}
+.era-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.era-badge{
+  display:inline-block;
+  font-size:.65rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:1.5px;
+  padding:4px 12px;
+  clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+  color:#fff;
+  white-space:nowrap;
+  box-shadow:2px 2px 0 rgba(0,0,0,.3);
+}
+.era-title{font-size:1.15rem;font-weight:600;margin:0 0 8px;color:var(--exp-ink);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;letter-spacing:.2px}
+.era-styles{font-size:.9rem;color:var(--exp-muted);margin:5px 0;font-style:italic}
+.era-traits{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.trait{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--exp-line);
+  clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+  padding:5px 14px;font-size:.78rem;color:var(--exp-muted);
+  font-weight:600;
+}
+.era-footprint{
+  background:rgba(255,230,0,.06);
+  border-left:3px solid var(--exp-amarillo);
+  padding:10px 14px;
+  clip-path:polygon(0 0,100% 0,99% 100%,0 100%);
+  font-size:.84rem;color:var(--exp-muted);margin-top:10px;
+}
+.era-footprint em{font-style:normal;font-weight:700;color:var(--exp-cian)}
+
+/* Paletas por era */
+.era-prehist .era-badge{background:#8B4513}
+.era-prehist{border-left:4px solid #8B4513}
+.era-medieval .era-badge{background:#2c3e50}
+.era-medieval{border-left:4px solid #2c3e50}
+.era-renac .era-badge{background:#c0392b}
+.era-renac{border-left:4px solid #c0392b}
+.era-baro .era-badge{background:#d4ac0d}
+.era-baro{border-left:4px solid #d4ac0d}
+.era-real .era-badge{background:#2980b9}
+.era-real{border-left:4px solid #2980b9}
+.era-cubist .era-badge{background:#e67e22}
+.era-cubist{border-left:4px solid #e67e22}
+.era-expres .era-badge{background:#8e44ad}
+.era-expres{border-left:4px solid #8e44ad}
+
+/* STYLE QUIZ */
+.style-quiz-card{
+  background:var(--exp-card);
+  border:1px solid var(--exp-line);
+  border-radius:2px;
+  padding:20px;margin-bottom:14px;
+  clip-path:polygon(0 0,100% 0,99% 95%,97% 100%,0 100%);
+  box-shadow:4px 4px 0 rgba(0,184,255,.1);
+}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:480px){.quiz-opts{grid-template-columns:1fr}}
+.quiz-opt{
+  background:rgba(255,255,255,.03);
+  border:2px solid var(--exp-line);
+  border-radius:2px;
+  padding:12px;font-size:.88rem;
+  cursor:pointer;transition:all .12s var(--ease-brutal);
+  text-align:center;font-weight:700;
+  color:var(--exp-ink);
+  clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+  font-family:'Segoe UI',system-ui,sans-serif;
+}
+.quiz-opt:hover{
+  border-color:var(--exp-cian);
+  background:rgba(0,184,255,.08);
+  box-shadow:0 0 12px rgba(0,184,255,.2);
+  transform:scale(1.02);
+}
+.quiz-opt.correct{
+  border-color:var(--exp-verde);
+  background:rgba(0,230,90,.1);
+  box-shadow:0 0 12px rgba(0,230,90,.25);
+}
+.quiz-opt.incorrect{
+  border-color:var(--exp-magenta);
+  background:rgba(230,0,92,.1);
+  box-shadow:0 0 12px rgba(230,0,92,.25);
+  opacity:.5;
+}
+.quiz-opt.disabled{pointer-events:none}
+
+@media print{
+  .topbar,.rail,.nav-row,.btn,.teacher{display:none!important}
+  .station{display:block!important;page-break-after:always}
+  body{background:#fff;color:#000}
+  .card{background:#fff;border:1px solid #ccc;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <img class="logo" src="data:image/jpeg;base64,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" alt="Instituto de Diseño y Comunicación">
+  <div class="hp"><span class="pill" id="hpPill">Innovación 0</span><span class="pill" id="rolePill">Equipo sin registrar</span></div>
+</div></div>
+
+<div class="wrap">
+<div class="rail" id="rail"></div>
+
+<!-- ESTACIÓN 0: REGISTRO -->
+<section class="station active" id="st0">
+  <span class="eyebrow">Sesión 13 · Taller de Emprendimiento e Innovación Publicitaria</span>
+  <h2>Del problema a la oportunidad</h2>
+  <p class="lead">Formula un <b>Protocolo de Oportunidades</b> aplicando la ideación del Design Thinking: transforma el problema diagnosticado en propuestas de diseño publicitario de alto valor. Primero, registra tu agencia.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Registro de Agencia Consultora</h3>
+    <p class="muted">Puedes realizar esta actividad de forma individual o en equipo. Elige tu modalidad y registra tus datos.</p>
+
+    <label class="fld" for="modalidad">Modalidad de trabajo</label>
+    <select class="fld" id="modalidad" onchange="toggleModalidad()">
+      <option value="">— Selecciona —</option>
+      <option value="grupo">En equipo (2–5 integrantes)</option>
+      <option value="individual">Individual</option>
+    </select>
+
+    <div id="grupoSection" style="display:none;margin-top:12px">
+      <label class="fld" for="agencia">Nombre de la agencia</label>
+      <input class="fld" id="agencia" placeholder="Ej.: Estudio Raíz Creativa" maxlength="60">
+      <p class="muted" style="margin-top:8px">Mínimo 2, máximo 5 integrantes. Usa correos institucionales (p. ej. @idc.edu.pe).</p>
+      <div id="teamRows" style="margin-top:8px"></div>
+      <button class="btn ghost" id="addMember" style="margin-top:6px">+ Agregar integrante</button>
+    </div>
+
+    <div id="individualSection" style="display:none;margin-top:12px">
+      <label class="fld" for="indNombre">Nombre completo</label>
+      <input class="fld" id="indNombre" placeholder="Tu nombre y apellido" maxlength="60">
+      <label class="fld" for="indMail" style="margin-top:10px">Correo institucional</label>
+      <input class="fld" id="indMail" placeholder="correo@idc.edu.pe" maxlength="60">
+      <label class="fld" for="indAgencia" style="margin-top:10px">Nombre de tu estudio/agencia</label>
+      <input class="fld" id="indAgencia" placeholder="Ej.: Estudio Creativo Personal" maxlength="60">
+    </div>
+
+    <div class="fb" id="fbReg" role="status" aria-live="polite"></div>
+    <div class="nav-row" style="margin-top:18px"><span></span><button class="btn" id="toSt1">Entrar al taller ›</button></div>
+  </div>
+</section>
+
+<!-- ESTACIÓN 1: ACTIVACIÓN -->
+<section class="station" id="st1">
+  <span class="eyebrow">Estación 1 · Activación</span>
+  <h2>El salto de la raíz a la idea</h2>
+  <p class="lead">Airbnb no inventó hoteles: convirtió un <i>problema</i> (alojamiento caro y sin autenticidad) en una <i>oportunidad</i>. Antes de teoría, decide tú.</p>
+  <div class="card">
+    <p><b>Caso:</b> Una cafetería local pierde clientes jóvenes. El dueño dice: <i>"Necesito un logo más moderno"</i>.</p>
+    <p style="font-weight:600">¿Qué afirmación abre más oportunidades de diseño?</p>
+    <div id="opts1"></div>
+    <div class="fb" id="fb1" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nav-row"><button class="btn ghost" onclick="go(0)">‹ Volver</button><button class="btn" id="next1" disabled>Continuar ›</button></div>
+</section>
+
+<!-- ESTACIÓN 2: DEFINICIÓN CONTEXTUALIZADA (HMW) -->
+<section class="station" id="st2">
+  <span class="eyebrow">Estación 2 · Definición en acción</span>
+  <h2>La pregunta "¿Cómo podríamos...?" (HMW)</h2>
+  <p class="lead">El puente entre problema y solución es una buena pregunta <b>HMW (How Might We)</b>. Ni tan amplia que no oriente, ni tan estrecha que ya imponga la solución. Identifica la mejor.</p>
+  <div class="card">
+    <p><b>Causa raíz diagnosticada:</b> los jóvenes no sienten la cafetería como "suya".</p>
+    <p style="font-weight:600">¿Cuál es una HMW bien formulada?</p>
+    <div id="opts2"></div>
+    <div class="fb" id="fb2" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nav-row"><button class="btn ghost" onclick="go(1)">‹ Volver</button><button class="btn" id="next2" disabled>Continuar ›</button></div>
+</section>
+
+<!-- ESTACIÓN 3: SIMULADOR / CLASIFICADOR -->
+<section class="station" id="st3">
+  <span class="eyebrow">Estación 3 · Simulador de contexto</span>
+  <h2>¿Qué tipo de innovación es?</h2>
+  <p class="lead">Toca una idea para seleccionarla y luego toca el tipo de innovación que le corresponde. <b>Incremental</b> (mejora gradual), <b>Disruptiva</b> (más simple/accesible, desplaza lo establecido) o <b>Radical</b> (cambio de paradigma).</p>
+  <div class="card">
+    <div class="pool" id="pool3"></div>
+    <div class="bins">
+      <div class="bin" data-bin="incremental"><h4>Incremental</h4><div class="desc">Mejora gradual de algo existente</div><div class="placedZone"></div></div>
+      <div class="bin" data-bin="disruptiva"><h4>Disruptiva</h4><div class="desc">Más simple/accesible; desplaza lo establecido</div><div class="placedZone"></div></div>
+      <div class="bin" data-bin="radical"><h4>Radical</h4><div class="desc">Cambio de paradigma completo</div><div class="placedZone"></div></div>
+    </div>
+    <button class="btn amber" id="check3" style="margin-top:14px">Comprobar clasificación</button>
+    <div class="fb" id="fb3" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nav-row"><button class="btn ghost" onclick="go(2)">‹ Volver</button><button class="btn" id="next3" disabled>Continuar ›</button></div>
+</section>
+
+<!-- ESTACIÓN 4: ANAGRAMA -->
+<section class="station" id="st4">
+  <span class="eyebrow">Estación 4 · Consolidación</span>
+  <h2>Vocabulario de la ideación</h2>
+  <p class="lead">Reconstruye cada término clave. Toca las letras para formar la palabra; cada acierto revela por qué importa.</p>
+  <div class="card"><div id="anaHost"></div>
+    <div class="fb" id="fb4" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nav-row"><button class="btn ghost" onclick="go(3)">‹ Volver</button><button class="btn" id="next4" disabled>Continuar ›</button></div>
+</section>
+
+<!-- ESTACIÓN 5: TRANSFERENCIA / CONSTRUCTOR -->
+<section class="station" id="st5">
+  <span class="eyebrow">Estación 5 · Transferencia y creación</span>
+  <h2>Lienzo del Protocolo de Oportunidades</h2>
+  <p class="lead">Aplica todo a TU empresa analizada. Completa el lienzo: este es el entregable de la sesión, firmado por tu agencia e imprimible.</p>
+  <div class="card">
+    <label class="fld" for="f_user">Usuario objetivo</label>
+    <input class="fld" id="f_user" placeholder="¿Para quién diseñamos?">
+    <label class="fld" for="f_insight">Insight (hallazgo / necesidad real)</label>
+    <textarea class="fld" id="f_insight" rows="2" placeholder="La necesidad profunda detectada tras el diagnóstico"></textarea>
+    <label class="fld" for="f_hmw">Pregunta HMW (¿Cómo podríamos...?)</label>
+    <input class="fld" id="f_hmw" placeholder="¿Cómo podríamos…?">
+    <label class="fld" for="f_idea">Idea seleccionada (propuesta de valor)</label>
+    <textarea class="fld" id="f_idea" rows="2" placeholder="La mejor idea, tras evaluar impacto × viabilidad"></textarea>
+    <label class="fld" for="f_tipo">Clasificación de la innovación</label>
+    <select class="fld" id="f_tipo">
+      <option value="">— Selecciona —</option>
+      <option>Incremental · de producto</option><option>Incremental · de proceso</option>
+      <option>Disruptiva · comercial</option><option>Disruptiva · de producto</option>
+      <option>Radical · de paradigma</option><option>Organizativa</option>
+    </select>
+    <label class="fld" for="f_alianza">Posibles alianzas de Innovación Abierta</label>
+    <input class="fld" id="f_alianza" placeholder="Tecnologías, startups o socios externos que nutren la idea">
+    <button class="btn" id="genDossier" style="margin-top:16px">Generar Protocolo firmado ›</button>
+    <div class="fb" id="fb5" role="status" aria-live="polite"></div>
+  </div>
+  <div id="dossierHost"></div>
+  <div class="teacher" id="teacherNote"></div>
+  <div class="nav-row"><button class="btn ghost" onclick="go(4)">‹ Volver</button><button class="btn ghost" onclick="window.print()">Imprimir protocolo</button><button class="btn" onclick="go(6)">Referencia visual ›</button></div>
+</section>
+
+
+<!-- ESTACIÓN 6: REFERENCIA VISUAL - ESTILOS GRÁFICOS -->
+<section class="station" id="st6">
+  <span class="eyebrow">Estación 6 · Referencia visual</span>
+  <h2>Lenguaje visual: estilos gráficos a través del tiempo</h2>
+  <!-- Bloque decorativo expresionista -->
+  <div style="position:absolute;right:-30px;top:80px;width:80px;height:200px;background:linear-gradient(180deg,var(--exp-magenta),var(--exp-amarillo));opacity:.08;transform:skewY(-15deg);pointer-events:none;z-index:0;border-radius:2px"></div>
+  <div style="position:absolute;left:-20px;bottom:60px;width:60px;height:120px;background:linear-gradient(180deg,var(--exp-cian),var(--exp-magenta));opacity:.06;transform:skewY(12deg);pointer-events:none;z-index:0;border-radius:2px"></div>
+  <p class="lead">El diseño publicitario bebe de siglos de evolución visual. Reconoce los rasgos de cada período para saber cuándo usarlos, cuándo romperlos y cómo citarlos en tu propuesta de valor.</p>
+
+  <div class="timeline">
+    <div class="era-card era-prehist">
+      <div class="era-header"><span class="era-badge">Prehistoria</span></div>
+      <h4 class="era-title">Arte rupestre</h4>
+      <p class="era-styles">Función ritual / simbólica</p>
+      <div class="era-traits"><span class="trait">Símbolos universales</span><span class="trait">Figura simplificada</span><span class="trait">Narrativa visual primaria</span></div>
+    </div>
+
+    <div class="era-card era-medieval">
+      <div class="era-header"><span class="era-badge">Edad Media</span></div>
+      <h4 class="era-title">Románico · Gótico · Bizantino</h4>
+      <p class="era-styles">Espiritualidad religiosa</p>
+      <div class="era-traits"><span class="trait">Jerarquía escalar</span><span class="trait">Oro y azul teológico</span><span class="trait">Plano, sin perspectiva</span><span class="trait">Miniatura iluminada</span></div>
+    </div>
+
+    <div class="era-card era-renac">
+      <div class="era-header"><span class="era-badge">S. XV–XVI</span></div>
+      <h4 class="era-title">Renacimiento · Manierismo</h4>
+      <p class="era-styles">Humanismo y perspectiva</p>
+      <div class="era-traits"><span class="trait">Perspectiva lineal</span><span class="trait">Anatomía precisa</span><span class="trait">Golden ratio</span><span class="trait">Equilibrio simétrico</span></div>
+    </div>
+
+    <div class="era-card era-baro">
+      <div class="era-header"><span class="era-badge">S. XVII–XVIII</span></div>
+      <h4 class="era-title">Barroco · Rococó</h4>
+      <p class="era-styles">Drama y ornamento</p>
+      <div class="era-traits"><span class="trait">Contraste tenebrista</span><span class="trait">Movimiento y dinamismo</span><span class="trait">Oro excesivo</span><span class="trait">Teatralidad</span></div>
+    </div>
+
+    <div class="era-card era-real">
+      <div class="era-header"><span class="era-badge">S. XIX</span></div>
+      <h4 class="era-title">Realismo · Impresionismo</h4>
+      <p class="era-styles">Cotidianidad y luz</p>
+      <div class="era-traits"><span class="trait">Luz natural cambiante</span><span class="trait">Color sin contorno</span><span class="trait">Escenas cotidianas</span><span class="trait">Puntillismo</span></div>
+    </div>
+
+    <div class="era-card era-cubist">
+      <div class="era-header"><span class="era-badge">Cubismo 1907–1917</span></div>
+      <h4 class="era-title">Fragmentación geométrica, múltiples planos</h4>
+      <p class="era-styles">Ruptura con la representación única</p>
+      <div class="era-traits"><span class="trait">Formas facetadas</span><span class="trait">Múltiples puntos de vista</span><span class="trait">Collage como técnica</span><span class="trait">Abstracción analítica</span></div>
+      <div class="era-footprint"><em>Huella en diseño gráfico:</em> Collage, diseño editorial, carteles publicitarios. La fragmentación cubista permite reorganizar información visual en capas.</div>
+    </div>
+
+    <div class="era-card era-expres">
+      <div class="era-header"><span class="era-badge">Expresionismo 1905–1930</span></div>
+      <h4 class="era-title">Distorsión emocional, colores agresivos</h4>
+      <p class="era-styles">El subconsciente como motor</p>
+      <div class="era-traits"><span class="trait">Color no naturalista</span><span class="trait">Distorsión gestual</span><span class="trait">Trazo visible y libre</span><span class="trait">Angustia / éxtasis</span></div>
+      <div class="era-footprint"><em>Huella en diseño gráfico:</em> Tipografías irregulares, afiches de alto impacto emocional, pósters de eventos culturales. El trazo expresivo transmite urgencia.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h3 style="margin-top:0">¿Reconoces el estilo?</h3>
+    <p class="muted">Toca la opción que mejor describa cada propuesta visual. discriminar estilos es parte del repertorio del estratega publicitario.</p>
+    <div id="styleQuizHost"></div>
+    <div class="fb" id="fb6" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="nav-row"><button class="btn ghost" onclick="go(5)">‹ Volver al Protocolo</button><button class="btn" onclick="go(7)">Propuesta de emprendimiento ›</button></div>
+</section>
+<!-- ESTACIÓN 7: PROPUESTA DE EMPRENDIMIENTO -->
+<section class="station" id="st7">
+  <span class="eyebrow">Estación 7 · Transferencia final</span>
+  <h2>Formulario de propuesta emprendedora</h2>
+  <p class="lead">Consolida todo el proceso de ideación en una propuesta de emprendimiento concreta y actionable. Este formulario integra tu <b>Protocolo de Oportunidades</b> (Estación 5) con tu <b>criterio estilístico</b> (Estación 6) para producir un documento estratégico completo: el <b>Plan de Propuesta Emprendedora</b>, firmado por tu agencia e imprimible.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--exp-amarillo)">Datos del proyecto</h3>
+    <label class="fld" for="e_nombre">Nombre del emprendimiento / proyecto</label>
+    <input class="fld" id="e_nombre" placeholder="Ej.: Raíz Café Experience" maxlength="80">
+
+    <label class="fld" for="e_categoria">Categoría del negocio</label>
+    <select class="fld" id="e_categoria">
+      <option value="">— Selecciona —</option>
+      <option>Diseño gráfico / Branding</option>
+      <option>Publicidad / Marketing digital</option>
+      <option>Diseño de producto / Packaging</option>
+      <option>Experiencia de usuario (UX/UI)</option>
+      <option>Producción audiovisual</option>
+      <option>Consultoría estratégica</option>
+      <option>Emprendimiento social</option>
+      <option>Otro</option>
+    </select>
+
+    <h3 style="margin-top:22px;color:var(--exp-amarillo)">Diagnóstico y oportunidad</h3>
+    <label class="fld" for="e_problema">Problema detectado (síntoma → causa raíz)</label>
+    <textarea class="fld" id="e_problema" rows="3" placeholder="Describe el problema real que detectaste. Evita imponer la solución. Ej.: 'Los jóvenes no sienten la cafetería como un espacio propio porque el diseño visual no refleja su identidad cultural.'"></textarea>
+
+    <label class="fld" for="e_oportunidad">Oportunidad de diseño identificada</label>
+    <textarea class="fld" id="e_oportunidad" rows="3" placeholder="Reformula el problema como oportunidad abierta. Ej.: 'Oportunidad de crear una identidad visual participativa que genere pertenencia entre jóvenes de 18-28 años en espacios de consumo cultural.'"></textarea>
+
+    <h3 style="margin-top:22px;color:var(--exp-amarillo)">Definición estratégica</h3>
+    <label class="fld" for="e_usuario">Usuario objetivo (perfil detallado)</label>
+    <input class="fld" id="e_usuario" placeholder="Edad, género, ocupación, hábitos, necesidades, pain points">
+
+    <label class="fld" for="e_insight">Insight del usuario</label>
+    <textarea class="fld" id="e_insight" rows="2" placeholder="Hallazgo profundo sobre la necesidad real, más allá de lo que dice querer"></textarea>
+
+    <label class="fld" for="e_hmw">Pregunta HMW (¿Cómo podríamos...?)</label>
+    <input class="fld" id="e_hmw" placeholder="¿Cómo podríamos...?">
+
+    <label class="fld" for="e_solucion">Propuesta de valor (solución)</label>
+    <textarea class="fld" id="e_solucion" rows="3" placeholder="Describe tu solución de diseño publicitario. ¿Qué hace? ¿Para quién? ¿Por qué es diferente?"></textarea>
+
+    <h3 style="margin-top:22px;color:var(--exp-amarillo)">Modelo y clasificación</h3>
+    <label class="fld" for="e_modelo">Modelo de negocio propuesto</label>
+    <select class="fld" id="e_modelo">
+      <option value="">— Selecciona —</option>
+      <option>B2B (servicio a empresas)</option>
+      <option>B2C (producto/servicio a consumidor final)</option>
+      <option>Freemium (gratis + premium)</option>
+      <option>Suscripción / membresía</option>
+      <option>Marketplace / plataforma</option>
+      <option>Emprendimiento social / sin fines de lucro</option>
+      <option>Híbrido</option>
+    </select>
+
+    <label class="fld" for="e_innovacion">Tipo de innovación (según Estación 3)</label>
+    <select class="fld" id="e_innovacion">
+      <option value="">— Selecciona —</option>
+      <option>Incremental · mejora gradual</option>
+      <option>Disruptiva · más simple/accesible</option>
+      <option>Radical · cambio de paradigma</option>
+      <option>Combinada</option>
+    </select>
+
+    <label class="fld" for="e_estilo">Estilo gráfico de referencia (según Estación 6)</label>
+    <select class="fld" id="e_estilo">
+      <option value="">— Selecciona —</option>
+      <option>Cubismo · fragmentación geométrica / collage</option>
+      <option>Expresionismo · distorsión emocional / alto impacto</option>
+      <option>Minimalismo / Bauhaus · síntesis formal</option>
+      <option>Barroco · drama y ornamento</option>
+      <option>Contemporáneo / ecléctico · mix de referencias</option>
+      <option>Otro / propuesta original</option>
+    </select>
+
+    <h3 style="margin-top:22px;color:var(--exp-amarillo)">Análisis de contexto</h3>
+    <label class="fld" for="e_competencia">Análisis de competencia (3 competidores directos)</label>
+    <textarea class="fld" id="e_competencia" rows="3" placeholder="Quiénes son, qué ofrecen, cuál es su debilidad frente a tu propuesta"></textarea>
+
+    <label class="fld" for="e_diferencial">Diferenciador clave frente a la competencia</label>
+    <input class="fld" id="e_diferencial" placeholder="¿Qué hace tu propuesta única e irreplicable?">
+
+    <label class="fld" for="e_alianzas">Aliados estratégicos (Innovación Abierta)</label>
+    <input class="fld" id="e_alianzas" placeholder="Tecnologías, startups, instituciones o socios externos">
+
+    <h3 style="margin-top:22px;color:var(--exp-amarillo)">Viabilidad y plan de acción</h3>
+    <label class="fld" for="e_recursos">Recursos necesarios (humanos, técnicos, financieros)</label>
+    <textarea class="fld" id="e_recursos" rows="2" placeholder="¿Qué necesitas para lanzar? Sé realista."></textarea>
+
+    <label class="fld" for="e_presupuesto">Presupuesto estimado de lanzamiento (S/.)</label>
+    <input class="fld" id="e_presupuesto" type="number" placeholder="Ej.: 5000" min="0">
+
+    <label class="fld" for="e_plan">Plan de acción: 3 primeros pasos concretos</label>
+    <textarea class="fld" id="e_plan" rows="3" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+
+    <label class="fld" for="e_metrica">Métrica de éxito (¿cómo medirás el impacto?)</label>
+    <input class="fld" id="e_metrica" placeholder="Ej.: N° de clientes, engagement, reconocimiento de marca">
+
+    <button class="btn" id="genEmprendimiento" style="margin-top:18px">Generar Propuesta Emprendedora ›</button>
+    <div class="fb" id="fb7" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="empreHost"></div>
+
+  <div class="nav-row"><button class="btn ghost" onclick="go(6)">‹ Volver a Referencia visual</button><button class="btn ghost" onclick="window.print()">Imprimir propuesta</button></div>
+</section>
+
+
+</div>
+<footer style="text-align:center;padding:28px 18px;background:var(--gris1);color:#fff;border-top:3px solid var(--idc-amarillo)">
+  <img src="data:image/png;base64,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" alt="IDC Instituto de Diseño y Comunicación" style="height:52px;width:auto;margin-bottom:12px;display:block;margin-left:auto;margin-right:auto">
+  <b>Mg. Mario Quiroz Martinez</b> — Unidad didáctica Investigación e Innovación Tecnológica · Instituto de Diseño y Comunicación
+</footer>
+
+<script>
+var state={station:0,members:[],agencia:'',hp:0,done:{1:false,3:false,4:false},anaSolved:0};
+var TOTAL=8;
+
+function buildRail(){var r=document.getElementById('rail');r.innerHTML='';for(var i=0;i<TOTAL;i++){var d=document.createElement('div');d.className='dia'+(i===state.station?' active':'')+(i<state.station?' done':'');r.appendChild(d);}}
+function go(n){state.station=n;document.querySelectorAll('.station').forEach(function(s,i){s.classList.toggle('active',i===n);});
+
+/* ---------- ESTACIÓN 7: FORMULARIO DE PROPUESTA EMPRENDEDORA ---------- */
+document.getElementById('genEmprendimiento').onclick=function(){
+  var campos=[
+    {id:'e_nombre',lbl:'Nombre del emprendimiento'},
+    {id:'e_categoria',lbl:'Categoría'},
+    {id:'e_problema',lbl:'Problema detectado'},
+    {id:'e_oportunidad',lbl:'Oportunidad de diseño'},
+    {id:'e_usuario',lbl:'Usuario objetivo'},
+    {id:'e_insight',lbl:'Insight'},
+    {id:'e_hmw',lbl:'Pregunta HMW'},
+    {id:'e_solucion',lbl:'Propuesta de valor'},
+    {id:'e_modelo',lbl:'Modelo de negocio'},
+    {id:'e_innovacion',lbl:'Tipo de innovación'},
+    {id:'e_estilo',lbl:'Estilo gráfico'},
+    {id:'e_competencia',lbl:'Análisis de competencia'},
+    {id:'e_diferencial',lbl:'Diferenciador clave'},
+    {id:'e_alianzas',lbl:'Aliados estratégicos'},
+    {id:'e_recursos',lbl:'Recursos necesarios'},
+    {id:'e_plan',lbl:'Plan de acción'}
+  ];
+  var vacios=[];
+  var vals={};
+  campos.forEach(function(c){
+    var v=document.getElementById(c.id).value.trim();
+    vals[c.id]=v;
+    if(!v)vacios.push(c.lbl);
+  });
+  if(vacios.length>0){
+    showFeedback('fb7',false,'Campos obligatorios incompletos: '+vacios.join(', '),'Una propuesta emprendedora completa requiere todos los campos para evaluar viabilidad real.','Revisa los campos marcados y completa con la información de tu agencia.');return;
+  }
+  // Validar HMW
+  var hmw=vals.e_hmw.toLowerCase();
+  if(hmw.indexOf('cómo podríamos')<0&&hmw.indexOf('como podriamos')<0&&hmw.indexOf('cómo podriamos')<0){
+    showFeedback('fb7',false,'Tu HMW debe comenzar con "¿Cómo podríamos...?"','La fórmula HMW es el puente entre el problema y la solución en Design Thinking.','Empieza con "¿Cómo podríamos...?" seguido del desafío concreto.');return;
+  }
+  // Validar presupuesto
+  var presu=document.getElementById('e_presupuesto').value.trim();
+  if(presu&&(isNaN(presu)||parseFloat(presu)<0)){
+    showFeedback('fb7',false,'El presupuesto debe ser un número válido.','Ingresa un monto en soles (S/).','Ej.: 5000');return;
+  }
+  addHP(25);
+  var firma=state.members.map(function(m){return m.name;}).join(' · ');
+  var host=document.getElementById('empreHost');
+  host.innerHTML='<div class="dossier" style="border-color:var(--exp-amarillo);box-shadow:8px 8px 0 rgba(255,230,0,.15),-3px -3px 0 rgba(230,0,92,.08)"><h3 style="color:var(--exp-amarillo)">Propuesta Emprendedora — '+vals.e_nombre+'</h3>'+
+    '<p class="muted" style="margin-top:-8px">Agencia: <b>'+state.agencia+'</b> · Ciclo: S13 · IDC</p>'+
+    '<div style="border-top:2px solid var(--exp-line);margin:16px 0"></div>'+
+    fieldEmp('Nombre del proyecto',vals.e_nombre)+
+    fieldEmp('Categoría',vals.e_categoria)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Diagnóstico</h4>'+
+    fieldEmp('Problema detectado',vals.e_problema)+
+    fieldEmp('Oportunidad de diseño',vals.e_oportunidad)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Estrategia</h4>'+
+    fieldEmp('Usuario objetivo',vals.e_usuario)+
+    fieldEmp('Insight',vals.e_insight)+
+    fieldEmp('Pregunta HMW',vals.e_hmw)+
+    fieldEmp('Propuesta de valor',vals.e_solucion)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Clasificación</h4>'+
+    fieldEmp('Modelo de negocio',vals.e_modelo)+
+    fieldEmp('Tipo de innovación',vals.e_innovacion)+
+    fieldEmp('Estilo gráfico de referencia',vals.e_estilo)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Contexto competitivo</h4>'+
+    fieldEmp('Análisis de competencia',vals.e_competencia)+
+    fieldEmp('Diferenciador clave',vals.e_diferencial)+
+    fieldEmp('Aliados estratégicos',vals.e_alianzas)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Viabilidad y plan</h4>'+
+    fieldEmp('Recursos necesarios',vals.e_recursos)+
+    fieldEmp('Presupuesto estimado',(presu?'S/ '+presu:'No especificado'))+
+    fieldEmp('Plan de acción (3 pasos)',vals.e_plan)+
+    fieldEmp('Métrica de éxito',vals.e_metrica||'—')+
+    '<div style="border-top:2px solid var(--exp-line);margin:16px 0"></div>'+
+    '<div class="field"><div class="k">Agencia consultora</div>'+firma+'</div>'+
+    '<div class="field"><div class="k">Fecha</div>'+new Date().toLocaleDateString('es-PE',{year:'numeric',month:'long',day:'numeric'})+'</div>'+
+    '<p class="muted" style="margin-top:12px">Documento generado en la Sesión 13 — Taller de Emprendimiento e Innovación Publicitaria · IDC. Base para la fase de Prototipado (Sesión 14).</p></div>';
+  showFeedback('fb7',true,'¡Propuesta Emprendedora generada!','Tu plan estratégico está completo, firmado por tu agencia e imprimible. Este documento integra el Protocolo de Oportunidades con el criterio estilístico seleccionado.');
+  host.scrollIntoView({behavior:'smooth'});
+};
+function fieldEmp(k,v){return '<div class="field"><div class="k">'+k+'</div><div style="white-space:pre-wrap">'+v+'</div></div>';}
+
+/* ---------- ESTACIÓN 6: QUIZ DE ESTILOS GRÁFICOS ---------- */
+var STYLE_QUIZ=[
+  {q:'Un cartel de festival musical usa letras irregulares, trazos torcidos y colores que no representan la realidad para transmitir angustia y energía. ¿Qué estilo predomina?',opts:[{t:'Cubismo',ok:false,why:'El cubismo fragmenta en planos geométricos, no distorsiona emocionalmente.'},{t:'Expresionismo',ok:true,why:'La distorsión emocional, colores agresivos y tipografías irregulares son rasgos expresionistas. Se usa en afiches de eventos culturales para transmitir urgencia.'},{t:'Renacimiento',ok:false,why:'El Renacimiento busca equilibrio, proporción y representación fiel.'},{t:'Barroco',ok:false,why:'El Barroco usa drama y ornamento, pero no distorsión emocional con colores antinaturalistas.'}],context:'Pensá en el afiche de un concierto de rock alternativo: ¿qué busca primero, la forma perfecta o la emoción instantánea?'},
+  {q:'Una revista de moda superpone recortes de fotos, texturas y tipografías en capas que no respetan una sola perspectiva. ¿Qué movimiento inspira esta técnica?',opts:[{t:'Expresionismo',ok:false,why:'El expresionismo distorsiona, pero no fragmenta geométricamente en capas.'},{t:'Realismo',ok:false,why:'El Realismo representa fielmente, sin superposición artificial.'},{t:'Cubismo',ok:true,why:'La fragmentación geométrica y múltiples planos del Cubismo permiten reorganizar elementos en capas independientes. El collage es su huella directa en diseño editorial.'},{t:'Arte rupestre',ok:false,why:'Aunque es primitivo, no usa superposición ni fragmentación intencional.'}],context:'¿Viste las portadas de Vogue o i-D con recortes superpuestos? Eso es cubismo aplicado a moda.'},
+  {q:'Un logo corporativo usa líneas limpias, espacio negativo abundante y una sola tipografía sin serif. ¿Qué tradición respeta?',opts:[{t:'Minimalismo / Bauhaus',ok:true,why:'La síntesis formal, el espacio negativo como elemento activo y la tipografía funcional heredan del Minimalismo y la Escuela de la Bauhaus.'},{t:'Barroco',ok:false,why:'El Barroco aborrece el vacío: llena todo de ornamento.'},{t:'Expresionismo',ok:false,why:'El Expresionismo busca alterar, no sintetizar.'},{t:'Rococó',ok:false,why:'El Rococó es exceso decorativo, lo opuesto al minimalismo.'}],context:'Apple, Google, Airbnb: sus logos respiran. Eso es herencia de "menos es más".'}
+];
+var styleQuizIdx=0,styleQuizScore=0;
+function renderStyleQuiz(){
+  var host=document.getElementById('styleQuizHost');
+  if(styleQuizIdx>=STYLE_QUIZ.length){
+    host.innerHTML='<h4 style="color:var(--ok)">✓ Quiz completado — '+styleQuizScore+'/'+STYLE_QUIZ.length+' correctas</h4><p class="muted">Ahora podés discriminar estilos por sus rasgos y reconocer su huella en el diseño contemporáneo.</p>';
+    addHP(15);
+    return;
+  }
+  var q=STYLE_QUIZ[styleQuizIdx];
+  var html='<div class="style-quiz-card"><p style="font-weight:600;margin:0 0 10px">'+(styleQuizIdx+1)+'. '+q.q+'</p><div class="quiz-opts">';
+  q.opts.forEach(function(o,oi){
+    html+='<button class="quiz-opt" data-oi="'+oi+'" onclick="checkStyleOpt(this,'+oi+')">'+o.t+'</button>';
+  });
+  html+='</div></div>';
+  host.innerHTML=html;
+}
+function checkStyleOpt(btn,oi){
+  var q=STYLE_QUIZ[styleQuizIdx];
+  var o=q.opts[oi];
+  var opts=document.querySelectorAll('#styleQuizHost .quiz-opt');
+  opts.forEach(function(b){b.classList.add('disabled');});
+  if(o.ok){
+    btn.classList.add('correct');styleQuizScore++;
+    showFeedback('fb6',true,'¡Correcto!',o.why);
+  }else{
+    btn.classList.add('incorrect');
+    var correctIdx=q.opts.findIndex(function(x){return x.ok;});
+    opts[correctIdx].classList.add('correct');
+    showFeedback('fb6',false,'Revisa el rasgo clave de cada estilo.',o.why,q.context,function(){renderStyleQuiz();});
+  }
+  styleQuizIdx++;
+  setTimeout(function(){renderStyleQuiz();},o.ok?1800:3200);
+}
+renderStyleQuiz();
+
+buildRail();window.scrollTo(0,0);}
+function addHP(n){state.hp+=n;document.getElementById('hpPill').textContent='Innovación '+state.hp;}
+
+function showFeedback(id,ok,a,b,c,retryFn){
+  var fb=document.getElementById(id);
+  fb.className='fb show'+(ok?' good':'');
+  if(ok){fb.innerHTML='<h4>✓ '+a+'</h4><div class="row">'+b+'</div>';}
+  else{
+    fb.innerHTML='<h4>✗ Sigue la pista — vas bien</h4>'+
+      '<div class="row"><b>Pausa</b> Respira: el error aquí es parte del método, no penaliza.</div>'+
+      '<div class="row"><b>Pista</b> '+a+'</div>'+
+      '<div class="row"><b>Dato clave</b> '+b+'</div>'+
+      '<div class="row"><b>Contexto</b> '+(c||'Piensa en un caso concreto.')+'</div>';
+    var btn=document.createElement('button');btn.className='btn ghost retry';btn.textContent='↻ Reintentar con lo aprendido';
+    btn.onclick=function(){fb.className='fb';if(retryFn)retryFn();};fb.appendChild(btn);
+  }
+}
+
+/* ---------- REGISTRO ---------- */
+function toggleModalidad(){
+  var mod=document.getElementById('modalidad').value;
+  document.getElementById('grupoSection').style.display=mod==='grupo'?'block':'none';
+  document.getElementById('individualSection').style.display=mod==='individual'?'block':'none';
+}
+function memberRow(i){
+  var d=document.createElement('div');d.className='team-row';
+  d.innerHTML='<input class="fld" placeholder="Nombre y apellido" data-k="name"><input class="fld" placeholder="correo@idc.edu.pe" data-k="mail"><button class="btn ghost" data-rm="'+i+'" title="Eliminar">✕</button>';
+  d.querySelector('[data-rm]').onclick=function(){d.remove();};
+  return d;
+}
+var teamRows=document.getElementById('teamRows');
+if(teamRows){teamRows.appendChild(memberRow(0));teamRows.appendChild(memberRow(1));}
+document.getElementById('addMember').onclick=function(){
+  if(!teamRows)return;
+  if(teamRows.children.length>=5){showFeedback('fbReg',false,'Máximo 5 integrantes por agencia.','Las agencias consultoras trabajan mejor con 2 a 5 personas.','Equipos más grandes diluyen la responsabilidad individual.');return;}
+  teamRows.appendChild(memberRow(teamRows.children.length));
+};
+document.getElementById('toSt1').onclick=function(){
+  var mod=document.getElementById('modalidad').value;
+  if(!mod){showFeedback('fbReg',false,'Selecciona una modalidad de trabajo.','¿Trabajarás solo o en equipo?','Elige "Individual" o "En equipo (2-5 integrantes)".');return;}
+  if(mod==='grupo'){
+    var ag=document.getElementById('agencia').value.trim();
+    var rows=[].slice.call(teamRows.querySelectorAll('.team-row'));
+    var mem=[];var okMail=true;
+    rows.forEach(function(r){
+      var name=r.querySelector('[data-k=name]').value.trim();
+      var mail=r.querySelector('[data-k=mail]').value.trim();
+      if(name&&mail){mem.push({name:name,mail:mail});if(!/@[\w.-]+\.\w+$/.test(mail)||mail.indexOf('@')<1)okMail=false;}
+    });
+    if(!ag){showFeedback('fbReg',false,'Falta el nombre de la agencia.','Toda consultora necesita identidad antes de operar.','Un nombre define el carácter del equipo.');return;}
+    if(mem.length<2){showFeedback('fbReg',false,'Se necesitan al menos 2 integrantes con nombre y correo.','El trabajo colaborativo es parte de la competencia evaluada.','La ideación mejora con perspectivas diversas.');return;}
+    if(!okMail){showFeedback('fbReg',false,'Revisa los correos: deben tener formato institucional válido.','Ej.: nombre@idc.edu.pe','El correo institucional valida la pertenencia al equipo.');return;}
+    state.agencia=ag;state.members=mem;
+    document.getElementById('rolePill').textContent=ag+' ('+mem.length+')';
+    go(1);
+  }else{
+    var indNombre=document.getElementById('indNombre').value.trim();
+    var indMail=document.getElementById('indMail').value.trim();
+    var indAgencia=document.getElementById('indAgencia').value.trim();
+    if(!indNombre){showFeedback('fbReg',false,'Ingresa tu nombre completo.','El registro individual requiere identificación.','Escribe tu nombre y apellido.');return;}
+    if(!indMail||!/@[\w.-]+\.\w+$/.test(indMail)||indMail.indexOf('@')<1){showFeedback('fbReg',false,'Ingresa un correo institucional válido.','Ej.: nombre@idc.edu.pe','El correo valida tu pertenencia al curso.');return;}
+    if(!indAgencia){showFeedback('fbReg',false,'Ingresa el nombre de tu estudio/agencia.','Incluso trabajando solo, necesitas una identidad de marca.','Ej.: Estudio Creativo Personal');return;}
+    state.agencia=indAgencia;state.members=[{name:indNombre,mail:indMail}];
+    document.getElementById('rolePill').textContent=indNombre+' (Individual)';
+    go(1);
+  }
+};
+
+/* ---------- ESTACIÓN 1 ---------- */
+var Q1=[
+  {t:'"Las ventas bajaron 40% este trimestre."',ok:false,why:'Es un EFECTO medible, no una oportunidad. Describe el síntoma, no abre caminos.'},
+  {t:'"¿Cómo podríamos hacer que los jóvenes sientan la cafetería como un espacio propio?"',ok:true,why:'Reformula el dolor como pregunta abierta centrada en el usuario: de ahí nacen muchas ideas de diseño.'},
+  {t:'"Necesitamos un logo más moderno y colorido."',ok:false,why:'Es una SOLUCIÓN impuesta antes de entender el problema. Cierra el abanico en vez de abrirlo.'}
+];
+function renderOpts(host,arr,fbId,nextId,doneKey){
+  var h=document.getElementById(host);h.innerHTML='';
+  arr.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=function(){
+      if(o.ok){
+        [].slice.call(h.children).forEach(function(x){x.classList.add('disabled');});
+        b.classList.add('correct');addHP(10);
+        showFeedback(fbId,true,'¡Correcto!',o.why);
+        document.getElementById(nextId).disabled=false;
+        if(doneKey)state.done[doneKey]=true;
+      } else {
+        b.classList.add('incorrect');b.classList.add('disabled');
+        showFeedback(fbId,false,'Distingue síntoma, solución impuesta y oportunidad.',o.why,'Una oportunidad se escribe como pregunta abierta centrada en la persona.',function(){b.classList.remove('incorrect','disabled');});
+      }
+    };
+    h.appendChild(b);
+  });
+}
+renderOpts('opts1',Q1,'fb1','next1',1);
+document.getElementById('next1').onclick=function(){go(2);};
+
+/* ---------- ESTACIÓN 2 ---------- */
+var Q2=[
+  {t:'"¿Cómo podríamos mejorar todo el negocio para ganar más dinero?"',ok:false,why:'Demasiado amplia: no orienta el diseño. "Todo el negocio" no es un foco accionable.'},
+  {t:'"¿Cómo podríamos poner sillones rojos y wifi gratis?"',ok:false,why:'Demasiado estrecha: ya impone la solución. La HMW debe abrir opciones, no cerrarlas.'},
+  {t:'"¿Cómo podríamos crear momentos de pertenencia para los jóvenes en la cafetería?"',ok:true,why:'Foco claro (pertenencia + jóvenes) pero abierta a múltiples soluciones de diseño. Ese es el equilibrio HMW.'}
+];
+renderOpts('opts2',Q2,'fb2','next2');
+document.getElementById('next2').onclick=function(){go(3);};
+
+/* ---------- ESTACIÓN 3: CLASIFICADOR (tap-tap) ---------- */
+var ITEMS3=[
+  {id:'i1',t:'Añadir 3 sabores nuevos al menú actual',bin:'incremental'},
+  {id:'i2',t:'App que deja pedir y pagar sin cajero, más barata que las grandes',bin:'disruptiva'},
+  {id:'i3',t:'Reinventar la cafetería como club de membresía con experiencias',bin:'radical'},
+  {id:'i4',t:'Mejorar el empaque para llevar',bin:'incremental'}
+];
+var sel3=null, placed3={};
+function renderPool3(){
+  var p=document.getElementById('pool3');p.innerHTML='';
+  ITEMS3.forEach(function(it){
+    if(placed3[it.id])return;
+    var t=document.createElement('div');t.className='tok'+(sel3===it.id?' sel':'');t.textContent=it.t;
+    t.onclick=function(){sel3=(sel3===it.id?null:it.id);renderPool3();};
+    p.appendChild(t);
+  });
+}
+document.querySelectorAll('#st3 .bin').forEach(function(bin){
+  bin.onclick=function(){
+    if(!sel3)return;
+    placed3[sel3]=bin.getAttribute('data-bin');
+    var it=ITEMS3.filter(function(x){return x.id===sel3;})[0];
+    var chip=document.createElement('span');chip.className='placed';chip.textContent=it.t;
+    chip.onclick=function(e){e.stopPropagation();delete placed3[it.id];chip.remove();renderPool3();};
+    bin.querySelector('.placedZone').appendChild(chip);
+    sel3=null;renderPool3();
+  };
+});
+renderPool3();
+document.getElementById('check3').onclick=function(){
+  var keys=Object.keys(placed3);
+  if(keys.length<ITEMS3.length){showFeedback('fb3',false,'Faltan ideas por clasificar.','Coloca las '+ITEMS3.length+' ideas antes de comprobar.','Toca una idea y luego su tipo de innovación.');return;}
+  var wrong=ITEMS3.filter(function(it){return placed3[it.id]!==it.bin;});
+  if(wrong.length===0){
+    addHP(15);state.done[3]=true;document.getElementById('next3').disabled=false;
+    showFeedback('fb3',true,'¡Clasificación correcta!','Distingues mejora gradual (incremental), desplazamiento accesible (disruptiva) y cambio de paradigma (radical). Confundirlas hace prometer "revoluciones" que son solo ajustes.');
+  } else {
+    var ej=wrong[0];
+    showFeedback('fb3',false,'Revisa: '+wrong.length+' idea(s) en el tipo equivocado.','No todo lo nuevo es "radical". La mayoría de innovaciones reales son incrementales.','Ej.: "'+ej.t+'" — pregúntate si MEJORA algo existente, lo DESPLAZA con algo más simple, o CAMBIA el paradigma.',function(){});
+  }
+};
+document.getElementById('next3').onclick=function(){go(4);};
+
+/* ---------- ESTACIÓN 4: ANAGRAMA ---------- */
+var ANA=[
+  {w:'INSIGHT',def:'Hallazgo profundo sobre la necesidad real del usuario, más allá de lo que dice querer.',micro:'El insight es el corazón del Protocolo: sin él, la idea no resuelve nada verdadero.'},
+  {w:'DISRUPTIVA',def:'Innovación más simple o accesible que desplaza a las soluciones establecidas.',micro:'Disruptiva no significa "muy nueva": significa que cambia las reglas del acceso (como Airbnb).'},
+  {w:'VIABILIDAD',def:'Grado en que una idea es realmente factible de ejecutar con los recursos disponibles.',micro:'La idea ganadora cruza alto impacto con alta viabilidad: brillante pero imposible no sirve.'}
+];
+function scramble(w){var a=w.split('');for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}var s=a.join('');return s===w?scramble(w):s;}
+function renderAna(){
+  var host=document.getElementById('anaHost');host.innerHTML='';
+  ANA.forEach(function(item,idx){
+    var box=document.createElement('div');box.className='ana-word';
+    box.innerHTML='<div class="ana-def">'+item.def+'</div>';
+    var slots=document.createElement('div');slots.className='slots';
+    var letters=document.createElement('div');letters.className='letters';
+    var built=[];
+    item.w.split('').forEach(function(){var s=document.createElement('div');s.className='slot';s.textContent='';slots.appendChild(s);});
+    var scr=scramble(item.w);
+    scr.split('').forEach(function(ch,li){
+      var l=document.createElement('div');l.className='lett';l.textContent=ch;
+      l.onclick=function(){
+        if(l.classList.contains('used'))return;
+        var empty=[].slice.call(slots.children).filter(function(s){return !s.textContent;})[0];
+        if(!empty)return;
+        empty.textContent=ch;empty.classList.add('filled');l.classList.add('used');
+        built.push({slot:empty,lett:l});
+        empty.onclick=function(){empty.textContent='';empty.classList.remove('filled');l.classList.remove('used');built=built.filter(function(b){return b.slot!==empty;});};
+        var word=[].slice.call(slots.children).map(function(s){return s.textContent;}).join('');
+        if(word.length===item.w.length){
+          if(word===item.w){
+            addHP(8);state.anaSolved++;
+            showFeedback('fb4',true,'¡'+item.w+' reconstruida!',item.micro);
+            box.style.borderColor='var(--ok)';
+            if(state.anaSolved>=ANA.length){state.done[4]=true;document.getElementById('next4').disabled=false;}
+          } else {
+            showFeedback('fb4',false,'Esa combinación no forma el término.','Relee la definición de arriba: nombra el concepto que describe.','La palabra empieza por "'+item.w[0]+'" y tiene '+item.w.length+' letras.',function(){
+              [].slice.call(slots.children).forEach(function(s){s.textContent='';s.classList.remove('filled');});
+              [].slice.call(letters.children).forEach(function(l){l.classList.remove('used');});built=[];
+            });
+          }
+        }
+      };
+      letters.appendChild(l);
+    });
+    box.appendChild(slots);box.appendChild(letters);host.appendChild(box);
+  });
+}
+renderAna();
+document.getElementById('next4').onclick=function(){go(5);buildTeacher();};
+
+/* ---------- ESTACIÓN 5: DOSSIER ---------- */
+document.getElementById('genDossier').onclick=function(){
+  var user=document.getElementById('f_user').value.trim();
+  var insight=document.getElementById('f_insight').value.trim();
+  var hmw=document.getElementById('f_hmw').value.trim();
+  var idea=document.getElementById('f_idea').value.trim();
+  var tipo=document.getElementById('f_tipo').value;
+  var alianza=document.getElementById('f_alianza').value.trim();
+  if(!user||!insight||!hmw||!idea||!tipo){
+    showFeedback('fb5',false,'Completa los campos esenciales del lienzo.','Usuario, insight, HMW, idea y tipo de innovación son obligatorios.','Un protocolo incompleto no puede pasar a prototipado en la próxima sesión.');return;
+  }
+  if(hmw.toLowerCase().indexOf('cómo podríamos')<0 && hmw.toLowerCase().indexOf('como podriamos')<0){
+    showFeedback('fb5',false,'Tu HMW no tiene forma de pregunta abierta.','Empiézala con "¿Cómo podríamos…?"','Esa fórmula es la que abre el abanico de oportunidades en Design Thinking.');return;
+  }
+  addHP(20);
+  var firma=state.members.map(function(m){return m.name;}).join(' · ');
+  var host=document.getElementById('dossierHost');
+  host.innerHTML='<div class="dossier"><h3>Protocolo de Oportunidades — '+state.agencia+'</h3>'+
+    field('Usuario objetivo',user)+field('Insight',insight)+field('Pregunta HMW',hmw)+
+    field('Propuesta de valor',idea)+field('Tipo de innovación',tipo)+field('Alianzas de innovación abierta',alianza||'—')+
+    '<div class="field"><div class="k">Agencia consultora</div>'+firma+'</div>'+
+    '<p class="muted">Documento base para la fase de Prototipado (Sesión 14).</p></div>';
+  showFeedback('fb5',true,'¡Protocolo generado!','Ya tienes el plano conceptual firmado. Imprímelo: es tu insumo para prototipar la próxima sesión.');
+  host.scrollIntoView({behavior:'smooth'});
+};
+function field(k,v){return '<div class="field"><div class="k">'+k+'</div>'+v+'</div>';}
+
+/* ---------- NOTA DOCENTE ---------- */
+function buildTeacher(){
+  document.getElementById('teacherNote').innerHTML=
+   '<h3>Justificación pedagógica (para el docente)</h3>'+
+   '<p>Actividad alineada al ciclo de Kolb y a los 3 principios DUA. El núcleo conceptual (HMW · tipos de innovación · impacto×viabilidad) se refuerza encadenado, subiendo de nivel cognitivo en cada estación.</p>'+
+   '<table><tr><th>Estación</th><th>Fase Kolb</th><th>Nivel</th><th>Error que ataca</th></tr>'+
+   '<tr><td>1. Activación (decisión)</td><td>Experiencia concreta</td><td>Reconocer</td><td>Confundir síntoma/solución con oportunidad</td></tr>'+
+   '<tr><td>2. HMW (definición-decisión)</td><td>Conceptualización</td><td>Discriminar</td><td>HMW demasiado amplia o estrecha</td></tr>'+
+   '<tr><td>3. Clasificador innovación</td><td>Observación reflexiva</td><td>Analizar</td><td>Sobregeneralizar "radical"</td></tr>'+
+   '<tr><td>4. Anagrama</td><td>Conceptualización</td><td>Evocar</td><td>Vocabulario sin anclaje</td></tr>'+
+   '<tr><td>5. Lienzo Protocolo</td><td>Experimentación activa</td><td>Crear</td><td>Idea descontextualizada del diagnóstico</td></tr></table>'+
+   '<p style="margin-top:8px"><b>DUA:</b> representación (caso modelado + definiciones visuales), acción-expresión (decisión, arrastre/tap, escritura, impresión), implicación (registro por roles, error sin castigo, reto auténtico). <b>Inclusión:</b> clasificador con fallback táctil; feedback de 5 componentes en cada error.</p>';
+}
+
+
+/* ---------- ESTACIÓN 7: FORMULARIO DE PROPUESTA EMPRENDEDORA ---------- */
+document.getElementById('genEmprendimiento').onclick=function(){
+  var campos=[
+    {id:'e_nombre',lbl:'Nombre del emprendimiento'},
+    {id:'e_categoria',lbl:'Categoría'},
+    {id:'e_problema',lbl:'Problema detectado'},
+    {id:'e_oportunidad',lbl:'Oportunidad de diseño'},
+    {id:'e_usuario',lbl:'Usuario objetivo'},
+    {id:'e_insight',lbl:'Insight'},
+    {id:'e_hmw',lbl:'Pregunta HMW'},
+    {id:'e_solucion',lbl:'Propuesta de valor'},
+    {id:'e_modelo',lbl:'Modelo de negocio'},
+    {id:'e_innovacion',lbl:'Tipo de innovación'},
+    {id:'e_estilo',lbl:'Estilo gráfico'},
+    {id:'e_competencia',lbl:'Análisis de competencia'},
+    {id:'e_diferencial',lbl:'Diferenciador clave'},
+    {id:'e_alianzas',lbl:'Aliados estratégicos'},
+    {id:'e_recursos',lbl:'Recursos necesarios'},
+    {id:'e_plan',lbl:'Plan de acción'}
+  ];
+  var vacios=[];
+  var vals={};
+  campos.forEach(function(c){
+    var v=document.getElementById(c.id).value.trim();
+    vals[c.id]=v;
+    if(!v)vacios.push(c.lbl);
+  });
+  if(vacios.length>0){
+    showFeedback('fb7',false,'Campos obligatorios incompletos: '+vacios.join(', '),'Una propuesta emprendedora completa requiere todos los campos para evaluar viabilidad real.','Revisa los campos marcados y completa con la información de tu agencia.');return;
+  }
+  // Validar HMW
+  var hmw=vals.e_hmw.toLowerCase();
+  if(hmw.indexOf('cómo podríamos')<0&&hmw.indexOf('como podriamos')<0&&hmw.indexOf('cómo podriamos')<0){
+    showFeedback('fb7',false,'Tu HMW debe comenzar con "¿Cómo podríamos...?"','La fórmula HMW es el puente entre el problema y la solución en Design Thinking.','Empieza con "¿Cómo podríamos...?" seguido del desafío concreto.');return;
+  }
+  // Validar presupuesto
+  var presu=document.getElementById('e_presupuesto').value.trim();
+  if(presu&&(isNaN(presu)||parseFloat(presu)<0)){
+    showFeedback('fb7',false,'El presupuesto debe ser un número válido.','Ingresa un monto en soles (S/).','Ej.: 5000');return;
+  }
+  addHP(25);
+  var firma=state.members.map(function(m){return m.name;}).join(' · ');
+  var host=document.getElementById('empreHost');
+  host.innerHTML='<div class="dossier" style="border-color:var(--exp-amarillo);box-shadow:8px 8px 0 rgba(255,230,0,.15),-3px -3px 0 rgba(230,0,92,.08)"><h3 style="color:var(--exp-amarillo)">Propuesta Emprendedora — '+vals.e_nombre+'</h3>'+
+    '<p class="muted" style="margin-top:-8px">Agencia: <b>'+state.agencia+'</b> · Ciclo: S13 · IDC</p>'+
+    '<div style="border-top:2px solid var(--exp-line);margin:16px 0"></div>'+
+    fieldEmp('Nombre del proyecto',vals.e_nombre)+
+    fieldEmp('Categoría',vals.e_categoria)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Diagnóstico</h4>'+
+    fieldEmp('Problema detectado',vals.e_problema)+
+    fieldEmp('Oportunidad de diseño',vals.e_oportunidad)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Estrategia</h4>'+
+    fieldEmp('Usuario objetivo',vals.e_usuario)+
+    fieldEmp('Insight',vals.e_insight)+
+    fieldEmp('Pregunta HMW',vals.e_hmw)+
+    fieldEmp('Propuesta de valor',vals.e_solucion)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Clasificación</h4>'+
+    fieldEmp('Modelo de negocio',vals.e_modelo)+
+    fieldEmp('Tipo de innovación',vals.e_innovacion)+
+    fieldEmp('Estilo gráfico de referencia',vals.e_estilo)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Contexto competitivo</h4>'+
+    fieldEmp('Análisis de competencia',vals.e_competencia)+
+    fieldEmp('Diferenciador clave',vals.e_diferencial)+
+    fieldEmp('Aliados estratégicos',vals.e_alianzas)+
+    '<div style="border-top:1px solid var(--exp-line);margin:12px 0"></div>'+
+    '<h4 style="color:var(--exp-cian);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem">Viabilidad y plan</h4>'+
+    fieldEmp('Recursos necesarios',vals.e_recursos)+
+    fieldEmp('Presupuesto estimado',(presu?'S/ '+presu:'No especificado'))+
+    fieldEmp('Plan de acción (3 pasos)',vals.e_plan)+
+    fieldEmp('Métrica de éxito',vals.e_metrica||'—')+
+    '<div style="border-top:2px solid var(--exp-line);margin:16px 0"></div>'+
+    '<div class="field"><div class="k">Agencia consultora</div>'+firma+'</div>'+
+    '<div class="field"><div class="k">Fecha</div>'+new Date().toLocaleDateString('es-PE',{year:'numeric',month:'long',day:'numeric'})+'</div>'+
+    '<p class="muted" style="margin-top:12px">Documento generado en la Sesión 13 — Taller de Emprendimiento e Innovación Publicitaria · IDC. Base para la fase de Prototipado (Sesión 14).</p></div>';
+  showFeedback('fb7',true,'¡Propuesta Emprendedora generada!','Tu plan estratégico está completo, firmado por tu agencia e imprimible. Este documento integra el Protocolo de Oportunidades con el criterio estilístico seleccionado.');
+  host.scrollIntoView({behavior:'smooth'});
+};
+function fieldEmp(k,v){return '<div class="field"><div class="k">'+k+'</div><div style="white-space:pre-wrap">'+v+'</div></div>';}
+
+;
+  }
+  styleQuizIdx++;
+  setTimeout(function(){renderStyleQuiz();},o.ok?1800:3200);
+}
+renderStyleQuiz();
+
+buildRail();
+</script>
+</body>
+</html>
